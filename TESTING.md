@@ -1,7 +1,10 @@
 # Manual test checklist
 
-Start from fresh sample data with `npm run db:setup -- --reset`. Every account's password is the
-`SEED_PASSWORD` in `.env`. Use a private window (or a second browser) when you need two people signed in at once.
+**On the demo** (https://matthewgolez.github.io/queusc-mockup/): every password is `queusc2026`. Use "Reset demo data" on the
+sign-in page to start fresh. Open another tab to sign in as a second person.
+
+**On the server:** start fresh with `npm run db:setup -- --reset`. Every password is the `SEED_PASSWORD` in `.env`. Use a
+private window, or a second browser, to sign in as a second person.
 
 ## Sign-in
 - [ ] A wrong password shows "Wrong email or password."

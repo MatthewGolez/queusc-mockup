@@ -10,7 +10,8 @@
     "build": "vite build",
     "start": "node server/index.js",
     "db:setup": "node server/setup.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:demo": "vite build --mode demo"
   },
   "dependencies": {
     "dotenv": "^16.6.1",

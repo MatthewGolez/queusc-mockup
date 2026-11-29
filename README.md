@@ -28,6 +28,17 @@ An enrollment portal for USC students. CIS 2102 final project.
 - **Preconditions:** the student's window must be open and their downpayment paid.
 - **Enrollment line:** only a set number of students can enroll at once. Everyone else waits in line and gets a turn in order.
 
+## Try the demo
+
+**https://matthewgolez.github.io/queusc-mockup/**
+
+The demo has the same app, data and rules, but needs no server. The API runs inside your browser (`src/demo/server.js`), so:
+- Every account's password is `queusc2026`.
+- Changes are saved only in your browser. "Reset demo data" on the sign-in page starts over.
+- Open a second tab to sign in as someone else at the same time, for example to try the enrollment line.
+
+Every push to `main` publishes it with `npm run build:demo`. The real version, with the database, runs on DCISM (below).
+
 ## Sample accounts
 
 Every account uses the `SEED_PASSWORD` from `.env`.
@@ -119,5 +130,6 @@ src/
   pages/          one component per page
   state/          sign-in, enrollment data and state, toasts
   lib/            API calls, schedule helpers, enrollment rules, PDFs (jsPDF)
+  demo/server.js  in-browser stand-in for the API, used only by the GitHub Pages demo
   styles.css      all styles
 ```

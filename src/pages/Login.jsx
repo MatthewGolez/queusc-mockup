@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { safeNext } from "../lib/auth.js";
+import { IS_DEMO } from "../lib/api.js";
 import { useAuth } from "../state/Auth.jsx";
 import Icon from "../components/Icon.jsx";
 
@@ -91,7 +92,25 @@ export default function Login() {
           <p className="login-error" id="login-error" role="alert">{error}</p>
         </form>
       </div>
+      {IS_DEMO && <DemoNote />}
       <p className="login-note">QueuSC, CIS 2102 final project.</p>
     </main>
+  );
+}
+
+// Demo mode only: how to sign in, and a way to start over.
+function DemoNote() {
+  const reset = async () => {
+    if (!window.confirm("Reset the demo? This clears every enrollment and change made in this browser.")) return;
+    const { resetDemo } = await import("../demo/server.js");
+    resetDemo();
+    window.location.reload();
+  };
+  return (
+    <div className="demo-note">
+      <p><b>Demo mode.</b> Every account&rsquo;s password is <code>queusc2026</code>. Changes are saved only in this browser.
+        Open a second tab to sign in as someone else at the same time.</p>
+      <button className="linkish" type="button" onClick={reset}>Reset demo data</button>
+    </div>
   );
 }
