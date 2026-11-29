@@ -51,19 +51,42 @@ Every account uses the `SEED_PASSWORD` from `.env`.
 | Chris Ray Belarmino (faculty) | chrisray.belarmino@usc.edu.ph |
 | Registrar | registrar@usc.edu.ph |
 
-## Run it on your computer
+## Run it on your computer (with the real backend)
 
-You need Node.js 20.19 or newer, and MariaDB or MySQL.
+This runs the full app with the server and a MariaDB database, without DCISM. These steps are for Windows with XAMPP. Mac and Linux work the same way with MariaDB or MySQL.
 
-```bash
-npm install
-cp .env.example .env     # then fill in your database name, user and password
-npm run db:setup         # create the tables and load the sample data
-npm run dev:server       # API on http://localhost:3000
-npm run dev              # React dev server; open the link it prints
-```
+1. **Install** [Node.js](https://nodejs.org) (the LTS version) and [XAMPP](https://www.apachefriends.org).
+2. **Start the database.** Open the XAMPP Control Panel and click **Start** next to **MySQL**. XAMPP's MySQL is MariaDB, the same database DCISM uses.
+3. **Get the code.** On GitHub, click **Code**, then **Download ZIP**, and unzip it. Or run `git clone https://github.com/MatthewGolez/queusc-mockup.git`.
+4. **Install packages.** Open a terminal (Command Prompt or PowerShell) in that folder and run:
+   ```bash
+   npm install
+   copy .env.example .env
+   ```
+   On Mac or Linux, use `cp .env.example .env`.
+5. **Fill in `.env`.** Open it in Notepad and set:
+   ```
+   DB_NAME=queusc
+   DB_USER=root
+   DB_PASSWORD=
+   SEED_PASSWORD=pick-any-password
+   ```
+   XAMPP's `root` user has no password, so leave `DB_PASSWORD` empty. `SEED_PASSWORD` becomes every sample account's password, and it needs 8 characters or more.
+6. **Set up and start:**
+   ```bash
+   npm run db:setup
+   npm run build
+   npm start
+   ```
+   `db:setup` creates the `queusc` database and loads the sample data.
+7. **Open** http://localhost:3000 and sign in with any sample account and your `SEED_PASSWORD`.
 
-`npm run db:setup -- --reset` drops every QueuSC table and starts over.
+To sign in as two people at once, use a normal window and a private window.
+
+Other useful commands:
+- `npm run db:setup -- --reset` starts over with fresh sample data.
+- To see the data, start **Apache** in XAMPP too, then open http://localhost/phpmyadmin.
+- When changing code, run `npm run dev:server` and `npm run dev` in two terminals. That reloads changes automatically.
 
 ## Deploy on the DCISM server
 

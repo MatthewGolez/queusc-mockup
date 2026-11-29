@@ -1,7 +1,8 @@
 /* Creates the tables and loads the sample data. Run with `npm run db:setup`.
    Add --reset to drop every QueuSC table first (this deletes all enrollments). */
 import { readFile } from "node:fs/promises";
-import { pool, TERM } from "./db.js";
+import mysql from "mysql2/promise";
+import { dbConfig, pool, TERM } from "./db.js";
 import { hashPassword } from "./auth.js";
 import * as seed from "./seed-data.js";
 
@@ -11,10 +12,26 @@ const TABLES = ["queue", "settings", "enrollment_sections", "enrollments", "advi
 
 const idOf = (code) => code.toLowerCase().replace(/[^a-z0-9]/g, "");
 
+// Creates the database if it's missing, e.g. on a fresh XAMPP install. On DCISM it already exists.
+async function ensureDatabase() {
+  const name = process.env.DB_NAME;
+  const conn = await mysql.createConnection(dbConfig);
+  try {
+    const [rows] = await conn.query("SHOW DATABASES LIKE ?", [name]);
+    if (!rows.length) {
+      await conn.query(`CREATE DATABASE \`${name.replace(/`/g, "")}\` CHARACTER SET utf8mb4`);
+      console.log(`Created database ${name}.`);
+    }
+  } finally {
+    await conn.end();
+  }
+}
+
 async function main() {
   const password = process.env.SEED_PASSWORD;
   if (!password || password.length < 8) throw new Error("Set SEED_PASSWORD in .env (8 characters or more) first.");
 
+  await ensureDatabase();
   const db = await pool.getConnection();
   try {
     if (process.argv.includes("--reset")) {
