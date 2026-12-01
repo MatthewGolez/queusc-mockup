@@ -4,6 +4,7 @@ import { useAuth } from "../state/Auth.jsx";
 import { useToast } from "../state/Toast.jsx";
 import { fullName } from "../lib/auth.js";
 import Icon from "../components/Icon.jsx";
+import Seal from "../components/Seal.jsx";
 
 const CHANNELS = [
   ["Over the counter", "Business Office, ground floor"],
@@ -39,9 +40,10 @@ export default function Downpayment() {
   return (
     <section className="page active" id="page-downpayment" aria-labelledby="page-title">
       <div className="dp-layout">
-        <div className="card dp-card">
+        <div className={`card dp-card slip${p ? " is-paid" : ""}`}>
           <div className="dp-top">
             <div>
+              <div className="label">Official receipt</div>
               <div className="dl">1st Semester downpayment</div>
               <div className="dp-amount">{peso(p ? p.amount : data.downpaymentAmount)}</div>
             </div>
@@ -60,6 +62,7 @@ export default function Downpayment() {
                 <button className="btn btn-ghost" type="button" disabled={busy} onClick={receipt}>
                   <Icon name="receipt" /><span>{busy ? "Preparing PDF…" : "Download receipt"}</span>
                 </button>
+                <Seal word="PAID" />
               </div>
             </>
           ) : (

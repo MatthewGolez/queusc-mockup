@@ -4,6 +4,8 @@ import { safeNext } from "../lib/auth.js";
 import { IS_DEMO } from "../lib/api.js";
 import { useAuth } from "../state/Auth.jsx";
 import Icon from "../components/Icon.jsx";
+import Seal from "../components/Seal.jsx";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 
 // Sample accounts, shown as shortcuts that fill in the email.
 const DEMO = [
@@ -56,8 +58,21 @@ export default function Login() {
 
   return (
     <main className="login">
-      <div className="login-card">
+      <aside className="login-cover">
         <div className="login-brand">
+          <span className="mark">QueuSC</span>
+          <span className="motto">Scientia, Virtus, Devotio</span>
+        </div>
+        <div className="cover-copy">
+          <p className="label">1st Semester, A.Y. 2026-2027</p>
+          <h2>Enrollment, kept in order.</h2>
+          <p>Advise your courses, take your turn in line, and leave with your study load. No queues at the window.</p>
+        </div>
+        <Seal word="QUEUSC" rim="UNIVERSITY OF SAN CARLOS  ENROLLMENT  2026-2027" className="cover-seal" />
+      </aside>
+      <div className="login-side">
+      <div className="login-card">
+        <div className="login-brand login-brand-card">
           <span className="mark">QueuSC</span>
           <span className="motto">Scientia, Virtus, Devotio</span>
         </div>
@@ -93,7 +108,11 @@ export default function Login() {
         </form>
       </div>
       {IS_DEMO && <DemoNote />}
-      <p className="login-note">QueuSC, CIS 2102 final project.</p>
+      <div className="login-foot">
+        <p className="login-note">QueuSC, CIS 2102 final project.</p>
+        <ThemeToggle />
+      </div>
+      </div>
     </main>
   );
 }

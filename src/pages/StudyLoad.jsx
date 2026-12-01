@@ -7,6 +7,7 @@ import { useEnrollment } from "../state/Enrollment.jsx";
 import { useToast } from "../state/Toast.jsx";
 import Icon from "../components/Icon.jsx";
 import Timetable from "../components/Timetable.jsx";
+import Seal from "../components/Seal.jsx";
 
 const FILES = {
   schedule: ["QueuSC-Class-Schedule-1st-Sem-2026-2027.pdf", "Class schedule downloaded."],
@@ -80,8 +81,23 @@ export default function StudyLoad() {
         <Timetable list={load} />
       </div>
 
-      <div className="card sl-card">
-        <h3 className="card-h"><Icon name="book" />Courses</h3>
+      <div className="card sl-card slip">
+        <div className="slip-head">
+          <div>
+            <p className="label">Registration slip</p>
+            <h3 className="slip-title">Study load, 1st Semester</h3>
+          </div>
+          <div className="slip-no">
+            <span className="label">Slip no.</span>
+            <b className="mono">2026-1-{user.id}</b>
+          </div>
+        </div>
+        <dl className="slip-meta">
+          <div><dt>Student</dt><dd>{fullName(user)}</dd></div>
+          <div><dt>ID number</dt><dd className="mono">{user.id}</dd></div>
+          <div><dt>Program</dt><dd>{user.program}</dd></div>
+          <div><dt>Section</dt><dd>{label}</dd></div>
+        </dl>
         <table className="sl-table">
           <thead><tr><th>Course</th><th>Schedule</th><th>Room</th><th>Faculty</th><th>Units</th></tr></thead>
           <tbody id="sl-courses">
@@ -96,7 +112,10 @@ export default function StudyLoad() {
             ))}
           </tbody>
         </table>
-        <div className="hist-total">Total units: <b>{units.toFixed(1)}</b></div>
+        <div className="slip-foot">
+          <div className="hist-total">Total units <b>{units.toFixed(1)}</b></div>
+          <Seal word="ENROLLED" />
+        </div>
       </div>
     </section>
   );

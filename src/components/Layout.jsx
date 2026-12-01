@@ -4,6 +4,7 @@ import { HOME, PAGES, initials, roleLine, shortName } from "../lib/auth.js";
 import { useAuth } from "../state/Auth.jsx";
 import { Countdown, EnrollmentProvider, useEnrollment } from "../state/Enrollment.jsx";
 import Icon from "./Icon.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const TITLES = {
   dashboard: (u) => [`Welcome back, ${u.first}`, "1st Semester enrollment, A.Y. 2026-2027"],
@@ -97,7 +98,7 @@ function Shell({ user, page }) {
     <>
       <a className="skip" href="#main" onClick={skipToMain}>Skip to content</a>
       <div className="app">
-        <aside className="sidebar">
+        <aside className="sidebar ink-tx">
           <div className="brand">
             <span className="mark">QueuSC</span>
             <span className="motto">Scientia, Virtus, Devotio</span>
@@ -112,6 +113,7 @@ function Shell({ user, page }) {
           </nav>
           <div className="side-bottom">
             {student && <StudentSide />}
+            <ThemeToggle className="on-ink" />
             <button className="signout" type="button" aria-label="Sign out" onClick={signOut}>
               <Icon name="logout" /><span>Sign out</span>
             </button>
@@ -121,6 +123,7 @@ function Shell({ user, page }) {
         <main className="main" id="main" tabIndex={-1}>
           <header className="topbar">
             <div>
+              <p className="label topbar-label">{user.role === "student" ? "Student portal" : user.role === "faculty" ? "Faculty portal" : "Registrar's Office"}</p>
               <h1 id="page-title">{title}</h1>
               <p id="page-sub">{sub}</p>
             </div>
