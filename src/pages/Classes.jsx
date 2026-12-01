@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../lib/api.js";
 import { fmtTime } from "../lib/schedule.js";
 import Seats from "../components/Seats.jsx";
+import Icon from "../components/Icon.jsx";
 
 const YEARS = ["", "1st", "2nd", "3rd", "4th", "5th"];
 
@@ -21,14 +22,15 @@ export default function Classes() {
     <section className="page active" id="page-classes" aria-labelledby="page-title">
       <div className="advise-head"><div className="term-pill">{data.term}</div></div>
       {!data.classes.length && (
-        <div className="card sl-empty"><h3>No classes this term</h3><p>The Registrar&rsquo;s Office assigns groups to faculty.</p></div>
+        <div className="card sl-empty"><Icon name="users" className="sl-empty-ic" /><h3>No classes this term</h3><p>The Registrar&rsquo;s Office assigns groups to faculty.</p></div>
       )}
       {data.classes.map((c) => (
         <div className="card sl-card class-card" key={c.id}>
           <div className="class-head">
             <div>
               <h3 className="card-h"><span className="sl-swatch" style={{ background: c.color }} />{c.code} Group {c.group}</h3>
-              <p className="class-sub">{c.title}. {c.days} {fmtTime(c.start)} - {fmtTime(c.end)}, {c.room}</p>
+              <p className="class-sub">{c.title}</p>
+              <p className="class-meta"><span><Icon name="clock" />{c.days} {fmtTime(c.start)} - {fmtTime(c.end)}</span><span><Icon name="door" />{c.room}</span><span><Icon name="users" />{c.students.length} through QueuSC</span></p>
             </div>
             <div className="class-seats"><Seats enrolled={c.enrolled} cap={c.capacity} /></div>
           </div>

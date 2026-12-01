@@ -1,14 +1,23 @@
-name: CI
+name: CI and demo
 
-# Builds the React app and checks the server code on every push and pull request.
-# The site itself runs on the DCISM server (see README), not GitHub Pages, since it needs Node.js and MariaDB.
+# Every push and pull request: build the app and check the server code.
+# Pushes to main also publish the demo build (no server needed) to GitHub Pages.
+# The real site, with Node.js and MariaDB, runs on the DCISM server (see README).
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -23,3 +32,31 @@ jobs:
       - run: npm run build
       - name: Check server syntax
         run: for f in server/*.js; do node --check "$f"; done
+      - run: npm run build:demo
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # GitHub can still run its built-in "pages build and deployment" job, which publishes the raw
+      # source files. Wait for it so the demo build is published last.
+      - name: Wait for GitHub's built-in Pages job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            busy=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=${{ github.sha }}" \
+              --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed")] | length')
+            if [ "$busy" = "0" ]; then exit 0; fi
+            echo "Built-in Pages job still running, waiting..."
+            sleep 10
+          done
+      - id: deployment
+        uses: actions/deploy-pages@v4

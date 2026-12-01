@@ -4,6 +4,7 @@ import { useAuth } from "../state/Auth.jsx";
 import { useToast } from "../state/Toast.jsx";
 import { fullName } from "../lib/auth.js";
 import Icon from "../components/Icon.jsx";
+import Seal from "../components/Seal.jsx";
 
 const CHANNELS = [
   ["Over the counter", "Business Office, ground floor"],
@@ -39,9 +40,10 @@ export default function Downpayment() {
   return (
     <section className="page active" id="page-downpayment" aria-labelledby="page-title">
       <div className="dp-layout">
-        <div className="card dp-card">
+        <div className={`card dp-card slip${p ? " is-paid" : ""}`}>
           <div className="dp-top">
             <div>
+              <div className="label">Official receipt</div>
               <div className="dl">1st Semester downpayment</div>
               <div className="dp-amount">{peso(p ? p.amount : data.downpaymentAmount)}</div>
             </div>
@@ -58,8 +60,9 @@ export default function Downpayment() {
               </dl>
               <div className="dp-actions">
                 <button className="btn btn-ghost" type="button" disabled={busy} onClick={receipt}>
-                  <Icon name="download" /><span>{busy ? "Preparing PDF…" : "Download receipt"}</span>
+                  <Icon name="receipt" /><span>{busy ? "Preparing PDF…" : "Download receipt"}</span>
                 </button>
+                <Seal word="PAID" />
               </div>
             </>
           ) : (
@@ -71,7 +74,7 @@ export default function Downpayment() {
         </div>
 
         <div className="card channel-list">
-          <h3 className="card-h">{p ? "For future payments" : "Where to pay"}</h3>
+          <h3 className="card-h"><Icon name="wallet" />{p ? "For future payments" : "Where to pay"}</h3>
           {CHANNELS.map(([name, where]) => (
             <div className="channel-item" key={name}><b>{name}</b><span>{where}</span></div>
           ))}

@@ -3,14 +3,15 @@ import { api } from "../lib/api.js";
 import { fmtTime } from "../lib/schedule.js";
 import { fmtDate } from "../state/Enrollment.jsx";
 import { useToast } from "../state/Toast.jsx";
+import Icon from "../components/Icon.jsx";
 
 const TABS = [
-  ["payments", "Downpayments"],
-  ["windows", "Windows"],
-  ["courses", "Courses"],
-  ["groups", "Groups"],
-  ["rooms", "Rooms"],
-  ["line", "Enrollment line"]
+  ["payments", "Downpayments", "receipt"],
+  ["windows", "Windows", "cal"],
+  ["courses", "Courses", "book"],
+  ["groups", "Groups", "blocks"],
+  ["rooms", "Rooms", "door"],
+  ["line", "Enrollment line", "hourglass"]
 ];
 const YEARS = ["", "1st", "2nd", "3rd", "4th", "5th"];
 const peso = (n) => `₱${Number(n).toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
@@ -52,9 +53,9 @@ export default function Registrar() {
     <section className="page active" id="page-registrar" aria-labelledby="page-title">
       <div className="advise-head"><div className="term-pill">{data.term.label}</div></div>
       <div className="tabs" role="tablist" aria-label="Registrar sections">
-        {TABS.map(([key, label]) => (
+        {TABS.map(([key, label, icon]) => (
           <button key={key} type="button" role="tab" aria-selected={tab === key} className={`tab${tab === key ? " is-on" : ""}`}
-            onClick={() => setTab(key)}>{label}</button>
+            onClick={() => setTab(key)}><Icon name={icon} />{label}</button>
         ))}
       </div>
       {tab === "payments" && <Payments {...props} />}
@@ -87,7 +88,7 @@ function Payments({ data, run }) {
   return (
     <>
       <form className="card admin-form" onSubmit={submit}>
-        <h3 className="card-h">Record a downpayment</h3>
+        <h3 className="card-h"><Icon name="receipt" />Record a downpayment</h3>
         <div className="fields">
           <Field label="Student">
             <select value={form.userId} onChange={set("userId")} required>
@@ -111,7 +112,7 @@ function Payments({ data, run }) {
       </form>
 
       <div className="card sl-card">
-        <h3 className="card-h">Students</h3>
+        <h3 className="card-h"><Icon name="users" />Students</h3>
         <table className="sl-table admin-table">
           <thead><tr><th>Student</th><th>Year</th><th>Downpayment</th><th>Enrollment</th></tr></thead>
           <tbody>
@@ -149,7 +150,7 @@ function Windows({ data, run }) {
 
   return (
     <div className="card sl-card">
-      <h3 className="card-h">Enrollment windows</h3>
+      <h3 className="card-h"><Icon name="cal" />Enrollment windows</h3>
       <p className="card-sub">Students can only enroll while their year level&rsquo;s window is open. Times are in your time zone.</p>
       <table className="sl-table admin-table">
         <thead><tr><th>Year level</th><th>Opens</th><th>Closes</th><th /></tr></thead>
@@ -203,7 +204,7 @@ function Courses({ data, run }) {
   return (
     <>
       <form className="card admin-form" onSubmit={submit}>
-        <h3 className="card-h">{editing ? `Edit ${editing}` : "Add a course"}</h3>
+        <h3 className="card-h"><Icon name="book" />{editing ? `Edit ${editing}` : "Add a course"}</h3>
         <div className="fields">
           <Field label="Code"><input value={form.code} onChange={set("code")} disabled={!!editing} placeholder="CIS 2101" required /></Field>
           <Field label="Title" wide><input value={form.title} onChange={set("title")} required /></Field>
@@ -231,7 +232,7 @@ function Courses({ data, run }) {
 
       <div className="card sl-card">
         <div className="table-tools">
-          <h3 className="card-h">Prospectus</h3>
+          <h3 className="card-h"><Icon name="book" />Prospectus</h3>
           <select aria-label="Program" value={program} onChange={(e) => { setProgram(e.target.value); setForm(blankCourse(e.target.value)); }}>
             {data.programs.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}
           </select>
@@ -293,7 +294,7 @@ function Groups({ data, run }) {
     <>
       <div className="card sl-card">
         <div className="table-tools">
-          <h3 className="card-h">Groups</h3>
+          <h3 className="card-h"><Icon name="blocks" />Groups</h3>
           <select aria-label="Course" value={code} onChange={(e) => { setCode(e.target.value); setEditing(null); setForm(blank); }}>
             {courseCodes.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
@@ -321,7 +322,7 @@ function Groups({ data, run }) {
       </div>
 
       <form className="card admin-form" onSubmit={submit}>
-        <h3 className="card-h">{editing ? `Edit ${code} Group ${rows.find((r) => r.id === editing)?.group}` : `Add a group to ${code}`}</h3>
+        <h3 className="card-h"><Icon name="blocks" />{editing ? `Edit ${code} Group ${rows.find((r) => r.id === editing)?.group}` : `Add a group to ${code}`}</h3>
         <div className="fields">
           <Field label="Days"><input value={form.days} onChange={set("days")} placeholder="M W" required /></Field>
           <Field label="Starts"><input type="time" value={form.start} onChange={set("start")} required /></Field>
@@ -375,7 +376,7 @@ function Rooms({ data, run }) {
   return (
     <>
       <form className="card admin-form" onSubmit={submit}>
-        <h3 className="card-h">{editing ? `Edit ${editing}` : "Add a room"}</h3>
+        <h3 className="card-h"><Icon name="door" />{editing ? `Edit ${editing}` : "Add a room"}</h3>
         <div className="fields">
           <Field label="Room code"><input value={form.code} onChange={set("code")} disabled={!!editing} placeholder="LB446 TC" required /></Field>
           <Field label="Building" wide><input value={form.building} onChange={set("building")} /></Field>
@@ -387,7 +388,7 @@ function Rooms({ data, run }) {
         </div>
       </form>
       <div className="card sl-card">
-        <h3 className="card-h">Rooms</h3>
+        <h3 className="card-h"><Icon name="door" />Rooms</h3>
         <table className="sl-table admin-table">
           <thead><tr><th>Room</th><th>Building</th><th>Seats</th><th>Groups</th><th /></tr></thead>
           <tbody>
@@ -415,7 +416,9 @@ function Line({ data, run, reload }) {
   const [form, setForm] = useState(data.settings);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
+  // Fresh counts when the tab opens, then every 5 seconds.
   useEffect(() => {
+    reload();
     const id = setInterval(reload, 5000);
     return () => clearInterval(id);
   }, [reload]);
@@ -430,12 +433,12 @@ function Line({ data, run, reload }) {
   return (
     <>
       <div className="stat-row">
-        <div className="card stat"><span className="stat-n">{data.queue.active}</span><span>enrolling now</span></div>
-        <div className="card stat"><span className="stat-n">{data.queue.waiting}</span><span>waiting in line</span></div>
-        <div className="card stat"><span className="stat-n">{data.settings.queueCapacity}</span><span>allowed at once</span></div>
+        <div className="card stat"><Icon name="users" /><span className="stat-n">{data.queue.active}</span><span>enrolling now</span></div>
+        <div className="card stat"><Icon name="hourglass" /><span className="stat-n">{data.queue.waiting}</span><span>waiting in line</span></div>
+        <div className="card stat"><Icon name="sliders" /><span className="stat-n">{data.settings.queueCapacity}</span><span>allowed at once</span></div>
       </div>
       <form className="card admin-form" onSubmit={submit}>
-        <h3 className="card-h">Settings</h3>
+        <h3 className="card-h"><Icon name="sliders" />Settings</h3>
         <div className="fields">
           <Field label="Students enrolling at once"><input type="number" min="1" max="1000" value={form.queueCapacity} onChange={set("queueCapacity")} /></Field>
           <Field label="Minutes per turn"><input type="number" min="1" max="120" value={form.turnMinutes} onChange={set("turnMinutes")} /></Field>

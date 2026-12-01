@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { safeNext } from "../lib/auth.js";
+import { IS_DEMO } from "../lib/api.js";
 import { useAuth } from "../state/Auth.jsx";
 import Icon from "../components/Icon.jsx";
+import Seal from "../components/Seal.jsx";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 
 // Sample accounts, shown as shortcuts that fill in the email.
 const DEMO = [
@@ -55,8 +58,21 @@ export default function Login() {
 
   return (
     <main className="login">
-      <div className="login-card">
+      <aside className="login-cover">
         <div className="login-brand">
+          <span className="mark">QueuSC</span>
+          <span className="motto">Scientia, Virtus, Devotio</span>
+        </div>
+        <div className="cover-copy">
+          <p className="label">1st Semester, A.Y. 2026-2027</p>
+          <h2>Enrollment, kept in order.</h2>
+          <p>Advise your courses, take your turn in line, and leave with your study load. No queues at the window.</p>
+        </div>
+        <Seal word="QUEUSC" rim="UNIVERSITY OF SAN CARLOS  ENROLLMENT  2026-2027" className="cover-seal" />
+      </aside>
+      <div className="login-side">
+      <div className="login-card">
+        <div className="login-brand login-brand-card">
           <span className="mark">QueuSC</span>
           <span className="motto">Scientia, Virtus, Devotio</span>
         </div>
@@ -91,7 +107,29 @@ export default function Login() {
           <p className="login-error" id="login-error" role="alert">{error}</p>
         </form>
       </div>
-      <p className="login-note">QueuSC, CIS 2102 final project.</p>
+      {IS_DEMO && <DemoNote />}
+      <div className="login-foot">
+        <p className="login-note">QueuSC, CIS 2102 final project.</p>
+        <ThemeToggle />
+      </div>
+      </div>
     </main>
+  );
+}
+
+// Demo mode only: how to sign in, and a way to start over.
+function DemoNote() {
+  const reset = async () => {
+    if (!window.confirm("Reset the demo? This clears every enrollment and change made in this browser.")) return;
+    const { resetDemo } = await import("../demo/server.js");
+    resetDemo();
+    window.location.reload();
+  };
+  return (
+    <div className="demo-note">
+      <p><b>Demo mode.</b> Every account&rsquo;s password is <code>queusc2026</code>. Changes are saved only in this browser.
+        Open a second tab to sign in as someone else at the same time.</p>
+      <button className="linkish" type="button" onClick={reset}>Reset demo data</button>
+    </div>
   );
 }
