@@ -21,10 +21,10 @@ const NAV = {
     ["advise", "list", "Advise & Enroll", "Enroll"],
     ["studyload", "cal", "Study Load", "Load"],
     ["downpayment", "wallet", "Downpayment", "Payment"],
-    ["history", "book", "Course History", "History"]
+    ["history", "cap", "Course History", "History"]
   ],
-  faculty: [["classes", "list", "My Classes", "Classes"]],
-  registrar: [["registrar", "book", "Registrar", "Registrar"]]
+  faculty: [["classes", "users", "My Classes", "Classes"]],
+  registrar: [["registrar", "hall", "Registrar", "Registrar"]]
 };
 
 const pageOf = (pathname) => pathname.split("/")[1] || "dashboard";

@@ -76,12 +76,12 @@ export default function StudyLoad() {
       </div>
 
       <div className="card sl-card">
-        <h3 className="card-h">Weekly schedule</h3>
+        <h3 className="card-h"><Icon name="cal" />Weekly schedule</h3>
         <Timetable list={load} />
       </div>
 
       <div className="card sl-card">
-        <h3 className="card-h">Courses</h3>
+        <h3 className="card-h"><Icon name="book" />Courses</h3>
         <table className="sl-table">
           <thead><tr><th>Course</th><th>Schedule</th><th>Room</th><th>Faculty</th><th>Units</th></tr></thead>
           <tbody id="sl-courses">

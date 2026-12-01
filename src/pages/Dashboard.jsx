@@ -66,7 +66,7 @@ export default function Dashboard() {
 
       <div className="dash-grid">
         <div className="card">
-          <h3 className="card-h">Your progress</h3>
+          <h3 className="card-h"><Icon name="list" />Your progress</h3>
           <ol className="checklist">
             {steps.map(([status, title, note], i) => (
               <li key={title} className={status}>
@@ -78,7 +78,7 @@ export default function Dashboard() {
         </div>
 
         <div className="card">
-          <h3 className="card-h">Enrollment schedule</h3>
+          <h3 className="card-h"><Icon name="cal" />Enrollment schedule</h3>
           <ul className="sched">
             {data.windows.map((w) => (
               <li key={w.yearLevel} className={w.yearLevel === data.terms[data.currentTermIndex]?.year ? "today" : ""}>

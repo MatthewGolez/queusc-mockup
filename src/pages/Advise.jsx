@@ -182,7 +182,7 @@ function EnrollFlow() {
             : admitted ? (
               <>
                 <div className="turn-pill" role="status">
-                  <Icon name="clock" /><span>It&rsquo;s your turn. Finish within <b>{formatLeft(turnLeft)}</b></span>
+                  <Icon name="hourglass" /><span>It&rsquo;s your turn. Finish within <b>{formatLeft(turnLeft)}</b></span>
                 </div>
                 <EnrollPane list={list} clashes={clashes} advised={advised} />
               </>
@@ -214,7 +214,7 @@ function GateCard({ gate }) {
   }[gate];
   return (
     <div className="card sl-empty gate-card">
-      <Icon name={gate === "payment" ? "wallet" : "clock"} className="sl-empty-ic" />
+      <Icon name={{ payment: "wallet", upcoming: "clock", closed: "lock" }[gate]} className="sl-empty-ic" />
       <h3>{text[0]}</h3>
       <p>{text[1]}</p>
       {gate === "payment" && <Link className="btn btn-primary" to="/downpayment"><span>See downpayment</span><Icon name="arrow" /></Link>}
@@ -225,11 +225,17 @@ function GateCard({ gate }) {
 // Shown while waiting for a turn in the enrollment line.
 function QueueCard({ queue }) {
   if (queue.status === "error") {
-    return <div className="card sl-empty gate-card" role="alert"><h3>Can&rsquo;t join the line</h3><p>{queue.message}</p></div>;
+    return (
+      <div className="card sl-empty gate-card" role="alert">
+        <Icon name="info" className="sl-empty-ic" /><h3>Can&rsquo;t join the line</h3><p>{queue.message}</p>
+      </div>
+    );
   }
   const waiting = queue.status === "waiting";
   return (
     <div className="card sl-empty queue-card" role="status" aria-live="polite">
+      {/* Keyed by position, so the hourglass flips each time the student moves up. */}
+      <span className="queue-glass" key={queue.position ?? "joining"}><Icon name="hourglass" /></span>
       <span className="queue-n">{waiting ? `#${queue.position}` : "…"}</span>
       <h3>{waiting ? "You’re in line" : "Joining the line…"}</h3>
       <p>
@@ -272,7 +278,7 @@ function AdvisePane() {
       <h4 className="al-head">This term: {data.terms[data.currentTermIndex]?.name}</h4>
       <ul className="advise-list" id="advise-current">{data.thisTerm.map(item)}</ul>
       <details className="al-locked al-extra js-extra" open={extraOpen} onToggle={(e) => setExtraOpen(e.currentTarget.open)}>
-        <summary><Icon name="list" /><span>Add courses from other terms ({extras.length})</span><span className="al-sub">Prerequisites passed</span></summary>
+        <summary><Icon name="book" /><span>Add courses from other terms ({extras.length})</span><span className="al-sub">Prerequisites passed</span></summary>
         <ul className="advise-list" id="advise-extra">{extras.map(item)}</ul>
       </details>
       <details className="al-locked">
@@ -330,7 +336,7 @@ function EnrollPane({ list, clashes, advised }) {
 
       {list.length > 0 && (
         <div className="card sl-card js-preview">
-          <h3 className="card-h">Schedule preview</h3>
+          <h3 className="card-h"><Icon name="cal" />Schedule preview</h3>
           <Timetable list={list} clashes={clashes} />
         </div>
       )}

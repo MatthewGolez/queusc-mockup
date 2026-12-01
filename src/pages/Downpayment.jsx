@@ -58,7 +58,7 @@ export default function Downpayment() {
               </dl>
               <div className="dp-actions">
                 <button className="btn btn-ghost" type="button" disabled={busy} onClick={receipt}>
-                  <Icon name="download" /><span>{busy ? "Preparing PDF…" : "Download receipt"}</span>
+                  <Icon name="receipt" /><span>{busy ? "Preparing PDF…" : "Download receipt"}</span>
                 </button>
               </div>
             </>
@@ -71,7 +71,7 @@ export default function Downpayment() {
         </div>
 
         <div className="card channel-list">
-          <h3 className="card-h">{p ? "For future payments" : "Where to pay"}</h3>
+          <h3 className="card-h"><Icon name="wallet" />{p ? "For future payments" : "Where to pay"}</h3>
           {CHANNELS.map(([name, where]) => (
             <div className="channel-item" key={name}><b>{name}</b><span>{where}</span></div>
           ))}
