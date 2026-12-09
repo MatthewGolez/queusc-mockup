@@ -301,7 +301,7 @@ nav.sidenav a[aria-current="page"] .ic [opacity]{opacity:.32;}
 .theme-toggle.on-ink button[aria-pressed="true"]{background:var(--ink-bg-2);color:var(--on-ink);box-shadow:none;}
 
 /* Main column */
-.main{padding:34px clamp(20px, 4vw, 48px) 64px;max-width:1140px;width:100%;min-width:0;}
+.main{padding:34px clamp(20px, 4vw, 56px) 64px;max-width:1440px;width:100%;min-width:0;margin-inline:auto;}
 .topbar{
   display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
   margin-bottom:30px;padding-bottom:18px;
